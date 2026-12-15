@@ -48,7 +48,7 @@ here as the basis for the `conflict_type` taxonomy rather than inventing one.
 
 ## Architecture
 
-![DisclosureLens architecture](docs/architecture.svg)
+![DisclosureLens architecture](architecture.svg)
 
 Four stages. Ingestion runs offline and is rebuilt by `python -m
 scripts.build_corpus`; everything below it runs per question.
