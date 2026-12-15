@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 990" width="1200" height="990" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .band  { font-size:12px; font-weight:700; fill:#94a3b8; letter-spacing:1.3px; }
+      .t     { font-size:12.5px; font-weight:700; fill:#0f172a; }
+      .tw    { font-size:12.5px; font-weight:700; fill:#ffffff; }
+      .s     { font-size:10px; fill:#475569; }
+      .sw    { font-size:10px; fill:#cbd5e1; }
+      .req   { font-size:9.5px; font-weight:700; fill:#64748b; }
+      .ln    { stroke:#94a3b8; stroke-width:1.6; fill:none; marker-end:url(#a); }
+      .rule  { stroke:#e2e8f0; stroke-width:1; }
+      .box   { stroke-width:1.4; rx:7; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="990" fill="#ffffff"/>
+  <text x="32" y="34" font-size="19" font-weight="700" fill="#0f172a">DisclosureLens — architecture</text>
+  <text x="32" y="52" class="s">Multi-document investigation over corporate climate disclosures. Letters mark the examination requirement each stage satisfies.</text>
+
+  <!-- ============ BAND 1 : INGESTION ============ -->
+  <line x1="32" y1="72" x2="1168" y2="72" class="rule"/>
+  <text x="32" y="92" class="band">INGESTION — OFFLINE, REBUILT BY scripts.build_corpus</text>
+
+  <g>
+    <rect x="32"  y="104" width="168" height="76" class="box" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="48"  y="128" class="t">data/raw</text>
+    <text x="48"  y="146" class="s">9 PDFs · 616 pages</text>
+    <text x="48"  y="162" class="s">6 companies · 4 source types</text>
+
+    <rect x="228" y="104" width="184" height="76" class="box" fill="#e0e7ef" stroke="#64748b"/>
+    <text x="244" y="128" class="t">Format adapters <tspan class="req">A</tspan></text>
+    <text x="244" y="146" class="s">PDF · HTML · tabular</text>
+    <text x="244" y="162" class="s">magic-byte sniffing</text>
+
+    <rect x="440" y="104" width="196" height="76" class="box" fill="#e0e7ef" stroke="#64748b"/>
+    <text x="456" y="128" class="t">Structure-aware chunker</text>
+    <text x="456" y="146" class="s">500-token target, 15% overlap</text>
+    <text x="456" y="162" class="s">tables kept atomic</text>
+
+    <rect x="664" y="104" width="184" height="76" class="box" fill="#e0e7ef" stroke="#64748b"/>
+    <text x="680" y="128" class="t">Near-duplicate gate</text>
+    <text x="680" y="146" class="s">MinHash + LSH, J ≥ 0.70</text>
+    <text x="680" y="162" class="s">numeric guard</text>
+
+    <rect x="876" y="104" width="252" height="76" class="box" fill="#334155" stroke="#334155"/>
+    <text x="892" y="128" class="tw">corpus.sqlite</text>
+    <text x="892" y="146" class="sw">1,393 chunks + FTS5 index</text>
+    <text x="892" y="162" class="sw">provenance to the page</text>
+
+    <rect x="664" y="216" width="184" height="72" class="box" fill="#e0e7ef" stroke="#64748b"/>
+    <text x="680" y="240" class="t">Claim extractor</text>
+    <text x="680" y="258" class="s">year-header runs, basis</text>
+    <text x="680" y="274" class="s">headings, parent metrics</text>
+
+    <rect x="876" y="216" width="252" height="72" class="box" fill="#334155" stroke="#334155"/>
+    <text x="892" y="240" class="tw">claims.sqlite <tspan class="sw" font-weight="400">— the keystone</tspan></text>
+    <text x="892" y="258" class="sw">3,761 claims: metric · year · scope</text>
+    <text x="892" y="274" class="sw">basis · method · unit · value</text>
+  </g>
+
+  <path d="M200,142 H222"  class="ln"/>
+  <path d="M412,142 H434"  class="ln"/>
+  <path d="M636,142 H658"  class="ln"/>
+  <path d="M848,142 H870"  class="ln"/>
+  <path d="M1002,180 V198 H756 V210" class="ln"/>
+  <path d="M848,252 H870"  class="ln"/>
+
+  <!-- ============ BAND 2 : RETRIEVAL ============ -->
+  <line x1="32" y1="318" x2="1168" y2="318" class="rule"/>
+  <text x="32" y="338" class="band">RETRIEVAL — PER QUESTION</text>
+  <text x="988" y="306" class="s" text-anchor="end">chunks feed lexical and dense; claims feed structured</text>
+
+  <g>
+    <rect x="32"  y="398" width="168" height="56" class="box" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="48"  y="422" class="t">Question</text>
+    <text x="48"  y="440" class="s">unseen at exam time</text>
+
+    <rect x="228" y="398" width="184" height="56" class="box" fill="#ede9fe" stroke="#8b5cf6"/>
+    <text x="244" y="422" class="t">Decomposer <tspan class="req">D</tspan></text>
+    <text x="244" y="440" class="s">5 patterns → sub-queries</text>
+
+    <rect x="440" y="398" width="180" height="56" class="box" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="456" y="422" class="t">Adaptive router <tspan class="req">B</tspan></text>
+    <text x="456" y="440" class="s">7 intents → weights</text>
+
+    <rect x="648" y="350" width="236" height="48" class="box" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="664" y="370" class="t">Lexical — BM25 from scratch</text>
+    <text x="664" y="387" class="s">Robertson / Lucene IDF, explainable</text>
+
+    <rect x="648" y="406" width="236" height="48" class="box" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="664" y="426" class="t">Dense — MiniLM embeddings</text>
+    <text x="664" y="443" class="s">cosine over normalised vectors</text>
+
+    <rect x="648" y="462" width="236" height="48" class="box" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="664" y="482" class="t">Structured — claim lookup</text>
+    <text x="664" y="499" class="s">filter by metric · year · basis</text>
+
+    <rect x="912" y="398" width="176" height="56" class="box" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="928" y="422" class="t">RRF fusion</text>
+    <text x="928" y="440" class="s">k = 60, weighted</text>
+  </g>
+
+  <path d="M200,426 H222"  class="ln"/>
+  <path d="M412,426 H434"  class="ln"/>
+  <path d="M620,426 H634 V374 H642" class="ln"/>
+  <path d="M620,426 H642"  class="ln"/>
+  <path d="M620,426 H634 V486 H642" class="ln"/>
+  <path d="M884,374 H898 V420 H906" class="ln"/>
+  <path d="M884,430 H906"  class="ln"/>
+  <path d="M884,486 H898 V432 H906" class="ln"/>
+  <path d="M1002,288 V308 H1152 V486 H890" class="ln"/>
+
+  <!-- ============ BAND 3 : REASONING ============ -->
+  <line x1="32" y1="538" x2="1168" y2="538" class="rule"/>
+  <text x="32" y="558" class="band">REASONING AND CONTRADICTION INTELLIGENCE</text>
+
+  <g>
+    <rect x="32"  y="574" width="252" height="86" class="box" fill="#ede9fe" stroke="#8b5cf6"/>
+    <text x="48"  y="598" class="t">Multi-hop executor <tspan class="req">D</tspan></text>
+    <text x="48"  y="616" class="s">runs sub-queries in order,</text>
+    <text x="48"  y="632" class="s">binds results between hops</text>
+    <text x="48"  y="650" class="s">leave-one-out dependency proof</text>
+
+    <rect x="316" y="574" width="268" height="86" class="box" fill="#fee2e2" stroke="#ef4444"/>
+    <text x="332" y="598" class="t">Relevance + coverage gates</text>
+    <text x="332" y="616" class="s">subject absent from corpus → abstain</text>
+    <text x="332" y="632" class="s">year outside coverage → abstain</text>
+    <text x="332" y="650" class="s">partial coverage → declared, not hidden</text>
+
+    <rect x="616" y="574" width="252" height="86" class="box" fill="#ffedd5" stroke="#f97316"/>
+    <text x="632" y="598" class="t">Alignment gate <tspan class="req">E</tspan></text>
+    <text x="632" y="616" class="s">two figures compare only when</text>
+    <text x="632" y="632" class="s">metric · year · scope · basis ·</text>
+    <text x="632" y="650" class="s">method · unit all match</text>
+
+    <rect x="900" y="574" width="188" height="86" class="box" fill="#ede9fe" stroke="#8b5cf6"/>
+    <text x="916" y="598" class="t">Composer</text>
+    <text x="916" y="616" class="s">assembles the answer</text>
+    <text x="916" y="632" class="s">from matched claims —</text>
+    <text x="916" y="650" class="s">not free generation</text>
+  </g>
+
+  <path d="M284,616 H310"  class="ln"/>
+  <path d="M584,616 H610"  class="ln"/>
+  <path d="M868,616 H894"  class="ln"/>
+  <path d="M1000,454 V524 H16 V616 H26" class="ln"/>
+
+  <!-- ============ BAND 4 : VERIFY + CONTRACT ============ -->
+  <line x1="32" y1="700" x2="1168" y2="700" class="rule"/>
+  <text x="32" y="724" class="band">SELF-EVALUATION AND OUTPUT CONTRACT</text>
+
+  <g>
+    <rect x="32"  y="740" width="360" height="146" class="box" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="48"  y="764" class="t">Verifier — three independent signals <tspan class="req">F</tspan></text>
+    <text x="48"  y="786" class="s">1 · Claim table — does the figure exist, for that</text>
+    <text x="48"  y="802" class="s">     metric, unit and year? (non-neural, decisive)</text>
+    <text x="48"  y="822" class="s">2 · NLI entailment against the cited passage</text>
+    <text x="48"  y="842" class="s">3 · Entity consistency — right company, right scope</text>
+    <text x="48"  y="868" class="s" font-weight="700">Evaluated independently: F1 = 0.903 on perturbed claims</text>
+
+    <rect x="424" y="740" width="176" height="146" class="box" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="440" y="764" class="t">Decision</text>
+    <text x="440" y="788" class="s">support ≥ threshold</text>
+    <text x="440" y="804" class="s">→ answer</text>
+    <text x="440" y="830" class="s">otherwise → abstain,</text>
+    <text x="440" y="846" class="s">with the reason stated</text>
+    <text x="440" y="872" class="s">in terms of the corpus</text>
+
+    <rect x="632" y="740" width="456" height="146" class="box" fill="#dcfce7" stroke="#22c55e"/>
+    <text x="648" y="764" class="t">Response contract — five separate buckets <tspan class="req">E</tspan></text>
+    <text x="648" y="788" class="s">· Supported facts — each cited to document and page</text>
+    <text x="648" y="808" class="s">· Conflicting evidence — genuine contradiction, or difference of</text>
+    <text x="648" y="824" class="s">   period / entity / scope / terminology, with the reason given</text>
+    <text x="648" y="844" class="s">· Inferences — computed here, present in no document</text>
+    <text x="648" y="860" class="s">· Missing information — what the corpus could not answer</text>
+    <text x="648" y="878" class="s">· Uncertainty — support score and what drove it</text>
+  </g>
+
+  <path d="M392,813 H418"  class="ln"/>
+  <path d="M600,813 H626"  class="ln"/>
+  <path d="M994,660 V676 H368 V734" class="ln"/>
+
+  <text x="32" y="926" class="s">Claims flow from the claim table into retrieval, contradiction detection and verification alike — one structured store doing three jobs, which is why</text>
+  <text x="32" y="942" class="s">verification is not an LLM grading its own output. The brief states that self-assessment alone is insufficient; signal 1 never consults a language model.</text>
+  <text x="32" y="966" class="s" font-style="italic">Composer returns to Verifier carrying only supported facts. An inference is by construction in no document, so verifying one guarantees failure.</text>
+</svg>
